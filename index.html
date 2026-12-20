@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Mahaprabhu Bastralaya — Sarees &amp; Clothing for Every Story</title>
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #f8f3ec;
+            --surface: #fff;
+            --ink: #241830;
+            --muted: #6f6578;
+            --plum: #414a3a;
+            --plum-d: #c343e7;
+            --gold: #c9a15a;
+            --line: #e8dfd3;
+            --foot: #020103;
+            --foot-ink: #e9e1ee;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #1a1220;
+                --surface: #261a2e;
+                --ink: #f1e9f3;
+                --muted: #b3a6bb;
+                --line: #3a2b44;
+                --foot: #120b17
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #1a1220;
+            --surface: #261a2e;
+            --ink: #f1e9f3;
+            --muted: #b3a6bb;
+            --line: #3a2b44;
+            --foot: #120b17
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+            scroll-behavior: smooth
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 14px/1.6 Poppins, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.1
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        header {
+            position: absolute;
+            inset: 0 0 auto;
+            z-index: 5;
+            color: #fff
+        }
+
+        header .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            gap: 16px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .logo-img {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e7c887;
+            box-shadow: 0 0 0 2px #6e131c, 0 4px 12px rgba(0, 0, 0, .35);
+            flex-shrink: 0;
+            background: #fff
+        }
+
+        .logo b {
+            font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(17px, 2vw, 23px);
+            letter-spacing: .04em;
+            line-height: 1.15;
+            display: block;
+            color: #f4d898;
+            background: linear-gradient(180deg, #fff7e2 0%, #f1d086 55%, #c8943c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5))
+        }
+
+        .logo small {
+            font-size: 8.5px;
+            font-weight: 500;
+            letter-spacing: .2em;
+            color: #e7c887;
+            opacity: .92;
+            margin-top: 2px;
+            display: block
+        }
+
+        header .logo small::before {
+            content: "✦ ";
+            font-size: 7px;
+            opacity: .85
+        }
+
+        header .logo small::after {
+            content: " ✦";
+            font-size: 7px;
+            opacity: .85
+        }
+
+        nav {
+            display: flex;
+            gap: 26px;
+            font-size: 13px
+        }
+
+        nav a {
+            padding: 4px 0;
+            border-bottom: 1px solid transparent
+        }
+
+        nav a:hover,
+        nav a.on {
+            border-color: #fff
+        }
+
+        .icons {
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+        .icons button {
+            background: none;
+            border: 0;
+            color: #fff;
+            position: relative;
+            padding: 4px
+        }
+
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -6px;
+            background: var(--gold);
+            color: #241830;
+            border-radius: 50%;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            display: grid;
+            place-items: center;
+            font-weight: 600
+        }
+
+        .hero {
+            position: relative;
+            min-height: 540px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: radial-gradient(circle at 78% 40%, #9a4aa8 0, #6b2d7b 30%, transparent 60%), linear-gradient(110deg, #1b1020 10%, #3b1d42 55%, #5a2467)
+        }
+
+        .hero .wrap {
+            width: 100%;
+            padding-top: 70px
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 68px);
+            max-width: 440px;
+            margin: 10px 0 16px
+        }
+
+        .hero p {
+            max-width: 340px;
+            color: #eadff0;
+            margin: 0 0 24px
+        }
+
+        .tag {
+            font-size: 11px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--gold)
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--plum);
+            color: #fff;
+            border: 0;
+            border-radius: 999px;
+            padding: 11px 26px;
+            font-weight: 500
+        }
+
+        .btn:hover {
+            background: #7d3a8e
+        }
+
+        .btn.ghost {
+            background: transparent;
+            border: 1px solid #fff;
+            padding: 8px 20px;
+            font-size: 12px
+        }
+
+        .drape {
+            position: absolute;
+            right: 6%;
+            bottom: -30px;
+            width: min(46%, 430px);
+            aspect-ratio: 3/4;
+            pointer-events: none
+        }
+
+        .drape svg {
+            width: 100%;
+            height: 100%
+        }
+
+        .dots {
+            position: absolute;
+            left: 20px;
+            bottom: 24px;
+            display: flex;
+            gap: 8px
+        }
+
+        .dots i {
+            width: 22px;
+            height: 2px;
+            background: #ffffff66
+        }
+
+        .dots i:first-child {
+            background: #fff
+        }
+
+        .sec {
+            padding: 44px 0
+        }
+
+        .cats {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 30px;
+            align-items: center
+        }
+
+        .cats h2 {
+            font-size: 34px;
+            margin: 6px 0 8px
+        }
+
+        .cats p {
+            color: var(--muted);
+            margin: 0 0 12px
+        }
+
+        .rail {
+            display: flex;
+            gap: 22px;
+            overflow-x: auto;
+            padding: 6px 2px 10px;
+            scrollbar-width: none
+        }
+
+        .cat {
+            flex: 0 0 auto;
+            width: 104px;
+            text-align: center;
+            font-size: 12px
+        }
+
+        .cat .ph {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            border: 3px solid var(--surface);
+            box-shadow: 0 0 0 1px var(--line)
+        }
+
+        .cat b {
+            display: block;
+            font-weight: 600
+        }
+
+        .cat span {
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .feat {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 20px
+        }
+
+        .card {
+            position: relative;
+            min-height: 230px;
+            border-radius: 6px;
+            overflow: hidden;
+            color: #fff;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start
+        }
+
+        .card h2 {
+            font-size: 34px;
+            margin: 8px 0 6px;
+            max-width: 260px
+        }
+
+        .card p {
+            margin: 0 0 18px;
+            opacity: .9
+        }
+
+        .f1 {
+            background: linear-gradient(90deg, #7a5230 30%, #3f2a1a), #3f2a1a;
+            padding-left: 46%
+        }
+
+        .f1::before {
+            content: "";
+            position: absolute;
+            inset: 0 54% 0 0;
+            background: repeating-linear-gradient(135deg, #f3e6cf 0 10px, #b3262f 10px 14px, #f3e6cf 14px 28px)
+        }
+
+        .f2 {
+            background: linear-gradient(120deg, #3b1346, #6b2d7b 70%, #8a3d98)
+        }
+
+        .f2::after {
+            content: "";
+            position: absolute;
+            right: -30px;
+            top: 0;
+            bottom: 0;
+            width: 45%;
+            background: repeating-linear-gradient(115deg, transparent 0 14px, #c9a15a55 14px 16px, transparent 16px 34px), linear-gradient(135deg, #8a3d98, #4a1c57);
+            transform: skewX(-10deg)
+        }
+
+        .card>* {
+            position: relative;
+            z-index: 1
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 18px
+        }
+
+        .head h2 {
+            font-size: 34px
+        }
+
+        .head p {
+            margin: 2px 0 0;
+            color: var(--muted)
+        }
+
+        .arrows button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink)
+        }
+
+        .prods {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: calc((100% - 54px)/4);
+            gap: 18px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none
+        }
+
+        .prod {
+            scroll-snap-align: start;
+            background: var(--surface);
+            border-radius: 6px;
+            padding: 8px 8px 12px;
+            box-shadow: 0 1px 0 var(--line)
+        }
+
+        .prod .ph {
+            height: 230px;
+            border-radius: 4px;
+            position: relative
+        }
+
+        .prod h3 {
+            font: 600 13px Poppins, sans-serif;
+            margin: 10px 4px 2px
+        }
+
+        .price {
+            margin: 0 4px;
+            font-weight: 600;
+            font-size: 13px
+        }
+
+        .stars {
+            margin: 2px 4px 10px;
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 1px
+        }
+
+        .stars span {
+            color: var(--muted);
+            letter-spacing: 0
+        }
+
+        .add {
+            width: calc(100% - 0px);
+            background: var(--plum-d);
+            color: #fff;
+            border: 0;
+            border-radius: 4px;
+            padding: 9px;
+            font-size: 12px;
+            transition: background .2s
+        }
+
+        .add.ok {
+            background: #2f7d4f
+        }
+
+        .heart {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 0;
+            background: #ffffffdd;
+            color: var(--plum)
+        }
+
+        .heart[aria-pressed=true] {
+            background: var(--gold)
+        }
+
+        .offer {
+            border-radius: 6px;
+            padding: 40px 44px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: linear-gradient(100deg, #2a1530 40%, #5a2467), #2a1530;
+            position: relative;
+            overflow: hidden
+        }
+
+        .offer h2 {
+            font-size: 40px;
+            max-width: 300px
+        }
+
+        .code {
+            border: 1px solid #fff9;
+            border-radius: 999px;
+            padding: 9px 20px;
+            background: transparent;
+            color: #fff;
+            font-size: 13px
+        }
+
+        .perks {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .perk {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-size: 12px
+        }
+
+        .perk svg {
+            flex: 0 0 28px;
+            stroke: var(--plum)
+        }
+
+        .perk b {
+            display: block;
+            font-size: 13px
+        }
+
+        .perk span {
+            color: var(--muted)
+        }
+
+        footer {
+            background: var(--foot);
+            color: var(--foot-ink);
+            padding: 44px 0 26px;
+            font-size: 12px
+        }
+
+        .fg {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1.4fr;
+            gap: 30px
+        }
+
+        footer h4 {
+            margin: 0 0 12px;
+            font: 600 13px Poppins, sans-serif
+        }
+
+        footer a {
+            display: block;
+            margin-bottom: 7px;
+            opacity: .8
+        }
+
+        footer a:hover {
+            opacity: 1
+        }
+
+        footer p {
+            opacity: .8;
+            margin: 12px 0
+        }
+
+        .news {
+            display: flex;
+            margin-top: 10px
+        }
+
+        .news input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: 1px solid #ffffff44;
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: 3px 0 0 3px
+        }
+
+        .news button {
+            background: var(--plum);
+            border: 0;
+            color: #fff;
+            padding: 0 16px;
+            border-radius: 0 3px 3px 0
+        }
+
+        .copy {
+            margin-top: 30px;
+            opacity: .6;
+            font-size: 11px
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            transform: translate(-50%, 40px);
+            background: var(--plum-d);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            opacity: 0;
+            transition: .25s;
+            z-index: 20;
+            font-size: 13px
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+            scrollbar-width: none
+        }
+
+        .chip {
+            flex: 0 0 auto;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 12px
+        }
+
+        .chip.on {
+            background: var(--plum);
+            border-color: var(--plum);
+            color: #fff
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: #000b;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 30
+        }
+
+        .modal.show {
+            display: flex
+        }
+
+        .mbox {
+            background: var(--surface);
+            border-radius: 8px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative
+        }
+
+        .mph {
+            min-height: 340px
+        }
+
+        .mtx {
+            padding: 24px
+        }
+
+        .mtx h3 {
+            font-size: 28px;
+            margin-bottom: 6px
+        }
+
+        .mtx p {
+            color: var(--muted)
+        }
+
+        .sz {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 8px 0 18px
+        }
+
+        .sizeb {
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--ink);
+            border-radius: 4px;
+            padding: 7px 12px;
+            font-size: 12px
+        }
+
+        .sizeb.on {
+            background: var(--plum);
+            border-color: var(--plum);
+            color: #fff
+        }
+
+        .add2 {
+            width: 100%;
+            background: var(--plum);
+            color: #fff;
+            border: 0;
+            border-radius: 999px;
+            padding: 11px;
+            font-weight: 500
+        }
+
+        .x {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            z-index: 2;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 0;
+            background: #fffd;
+            color: #241830
+        }
+
+        @media(max-width:860px) {
+            .mbox {
+                grid-template-columns: 1fr
+            }
+
+            .mph {
+                min-height: 240px
+            }
+        }
+
+        @media(max-width:860px) {
+            nav {
+                display: none
+            }
+
+            .cats,
+            .feat,
+            .fg {
+                grid-template-columns: 1fr
+            }
+
+            .prods {
+                grid-auto-columns: calc((100% - 18px)/2)
+            }
+
+            .perks {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .drape {
+                opacity: .35;
+                right: -10%;
+                width: 70%
+            }
+
+            .f1 {
+                padding-left: 36px
+            }
+
+            .f1::before {
+                display: none
+            }
+
+            .offer {
+                padding: 30px 24px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+
+        /* Product images, descriptions, search & WhatsApp ordering */
+        .prod .ph,
+        .mph {
+            overflow: hidden
+        }
+
+        .prod .ph img,
+        .mph img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block
+        }
+
+        .prod .desc {
+            margin: 4px 4px 8px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 33px
+        }
+
+        .prod-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 6px
+        }
+
+        .wa-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #1f8b4c;
+            color: #fff;
+            border: 0;
+            border-radius: 4px;
+            padding: 9px 10px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: background .2s
+        }
+
+        .wa-btn:hover {
+            background: #176f3c
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .modal-actions .wa-btn {
+            border-radius: 999px;
+            padding: 11px 14px;
+            font-size: 13px
+        }
+
+        .ai-overview {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin: 10px 0 14px;
+            font-size: 12px;
+            line-height: 1.5
+        }
+
+        .ai-overview .ai-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--plum);
+            margin-bottom: 4px
+        }
+
+        .ai-overview ul {
+            margin: 6px 0 0;
+            padding-left: 16px;
+            color: var(--muted)
+        }
+
+        .ai-overview li {
+            margin-bottom: 2px
+        }
+
+        .search-wrap {
+            display: none;
+            margin-bottom: 14px
+        }
+
+        .search-wrap.show {
+            display: flex;
+            gap: 8px
+        }
+
+        .search-wrap input {
+            flex: 1;
+            min-width: 0;
+            padding: 9px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            font: inherit
+        }
+
+        .search-wrap button {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 12px
+        }
+
+        .cart-modal .mbox {
+            grid-template-columns: 1fr;
+            max-width: 520px;
+            padding: 24px
+        }
+
+        .cart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 14px 0;
+            max-height: 260px;
+            overflow-y: auto
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 56px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .cart-thumb {
+            width: 56px;
+            height: 68px;
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .cart-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .cart-qty {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px
+        }
+
+        .cart-qty button {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            padding: 0;
+            line-height: 1
+        }
+
+        .cart-rm {
+            background: none;
+            border: 0;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 4px
+        }
+
+        .cart-form {
+            display: grid;
+            gap: 8px;
+            margin: 12px 0
+        }
+
+        .cart-form input {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            font: inherit;
+            font-size: 13px
+        }
+
+        .cart-summary {
+            border-top: 1px solid var(--line);
+            padding-top: 12px;
+            margin-bottom: 14px;
+            font-size: 13px
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px
+        }
+
+        .cart-row.total {
+            font-weight: 600;
+            font-size: 16px;
+            margin-top: 6px
+        }
+
+        @media(max-width:520px) {
+            .prod-actions,
+            .modal-actions {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <a href="#top" class="logo" aria-label="Mahaprabhu Bastralaya home">
+                <img class="logo-img" src="images/logo.jpg" alt="Mahaprabhu Bastralaya logo">
+                <span><b>Mahaprabhu Bastralaya</b><small>TRADITION IN EVERY DRAPE</small></span></a>
+            <nav><a class="on" href="#top">Home</a><a href="#feat">Collections</a><a
+                    href="#best">Best Sellers</a><a href="#contact">Contact</a></nav>
+            <div class="icons">
+                <button aria-label="Search" id="searchBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-4-4" />
+                    </svg></button>
+                <button aria-label="Cart" id="cartBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0" />
+                    </svg><span class="badge" id="cnt">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="top">
+        <div class="wrap">
+            <div class="tag">Timeless elegance</div>
+            <h1>Beautiful Sarees for Every Story</h1>
+            <p>From traditional handloom to modern weaves, find the perfect saree for every occasion.</p>
+            <a class="btn" href="#best">Shop Now →</a>
+        </div>
+        <div class="drape" aria-hidden="true">
+            <svg viewBox="0 0 300 400">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#8b3a9b" />
+                        <stop offset="1" stop-color="#3d1647" />
+                    </linearGradient>
+                </defs>
+                <path d="M40 400C30 260 70 140 150 90c40-25 80-10 110 30-30 40-40 100-30 280z" fill="url(#g)" />
+                <path d="M150 90c-30 80-20 200 20 310M190 100c-20 90-10 190 30 300" stroke="#e7c887" stroke-width="3"
+                    fill="none" opacity=".8" />
+                <path d="M60 400C60 300 90 220 130 160" stroke="#e7c887" stroke-width="10" fill="none" opacity=".5"
+                    stroke-dasharray="3 8" />
+                <circle cx="170" cy="55" r="30" fill="#d9a77c" />
+                <path d="M140 50c5-30 50-30 60 0-15-10-45-10-60 0z" fill="#241830" />
+            </svg>
+        </div>
+    </section>
+
+    <section class="wrap" id="feat">
+        <div class="feat">
+            <div class="card f1">
+                <div class="tag">Featured collection</div>
+                <h2>Traditional Handloom Sarees</h2>
+                <p>Pure weaves. Timeless beauty.</p><a class="btn ghost" href="#best" data-cat-jump="Sarees"
+                    style="background:#6b2d7b;border-color:#6b2d7b">Shop Handloom →</a>
+            </div>
+            <div class="card f2">
+                <div class="tag">Men's section</div>
+                <h2>Men's Collection</h2>
+                <p>Classic shirts, winter wear &amp; everyday comfort.</p><a class="btn ghost" href="#best" data-cat-jump="Winter Wear">Shop Men →</a>
+            </div>
+            <div class="card f1">
+                <div class="tag">Women's section</div>
+                <h2>Women's Collection</h2>
+                <p>Graceful kurtis, dresses &amp; ethnic styles.</p><a class="btn ghost" href="#best" data-cat-jump="Women's Dress"
+                    style="background:#6b2d7b;border-color:#6b2d7b">Shop Women →</a>
+            </div>
+            <div class="card f2">
+                <div class="tag">Kids' section</div>
+                <h2>Kids' Collection</h2>
+                <p>Soft, playful outfits made for little ones.</p><a class="btn ghost" href="#best" data-cat-jump="Kids Wear">Shop Kids →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="best">
+        <div class="wrap">
+            <div class="head">
+                <div>
+                    <div class="tag" style="color:var(--plum)">Best sellers</div>
+                    <h2>Loved by Many</h2>
+                    <p>Our most popular sarees, handpicked for you.</p>
+                </div>
+                <div class="arrows"><button aria-label="Previous" id="prev">‹</button> <button aria-label="Next"
+                        id="next">›</button></div>
+            </div>
+            <div class="search-wrap" id="searchWrap">
+                <input id="searchInput" type="search" placeholder="Search clothes by name, description, or category..." aria-label="Search clothes">
+                <button type="button" id="clearSearch">Clear</button>
+            </div>
+            <div class="chips" id="chips"></div>
+            <div class="prods" id="prods"></div>
+        </div>
+    </section>
+
+    <section class="wrap">
+        <div class="perks">
+            <div class="perk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                    <path d="M2 6h12v10H2zM14 9h4l3 3v4h-7" />
+                    <circle cx="7" cy="17" r="1.5" />
+                    <circle cx="17" cy="17" r="1.5" />
+                </svg>
+                <div><b>Free Shipping</b><span>On orders above Rs. 3000</span></div>
+            </div>
+            <div class="perk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                    <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+                    <path d="m8.5 12 2.5 2.5 4.5-5" />
+                </svg>
+                <div><b>Secure Payments</b><span>100% safe and trusted</span></div>
+            </div>
+            <div class="perk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                    <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3z" />
+                </svg>
+                <div><b>Dedicated Support</b><span>We are here to help</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="wrap">
+            <div class="fg">
+                <div>
+                    <div class="logo" style="color:#fff"><img class="logo-img" src="images/logo.jpg" alt="Mahaprabhu Bastralaya logo"><span><b>Mahaprabhu Bastralaya</b><small>TRADITION IN EVERY
+                                DRAPE</small></span></div>
+                    <p>Timeless sarees. Modern you. Discover elegance, culture and craftsmanship in every drape.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4><a href="#top">Home</a><a href="#feat">Collections</a><a
+                        href="#best">Best Sellers</a><a href="#contact">Contact</a>
+                </div>
+                <div>
+                    <h4>Connect With Us</h4>
+                    <a href="https://wa.me/917363088767" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.6-8.4zm-8.5 18.4c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.9 9.9 0 0 1-1.5-5.3c0-5.5 4.5-9.9 10-9.9 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.5 9.9-10 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.2-.7.1s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+                        <span>7363088767</span>
+                    </a>
+                    <a href="mailto:mahaprabhu.info@gmail.com" style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f3e6d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <span>mahaprabhu.info@gmail.com</span>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61596281858744" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.08 24 18.09 24 12.07z"/></svg>
+                        <span>Mahaprabhu Bastralaya</span>
+                    </a>
+                    <a href="https://www.instagram.com/mahaprabhubastralaya75/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#E4405F" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.67 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.85 3.9 2.31 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.63-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+                        <span>@mahaprabhubastralaya75</span>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Palaspai%2C+Daspur%2C+Paschim+Medinipur%2C+721212" target="_blank" rel="noopener" style="display:flex;align-items:flex-start;gap:8px">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#EA4335" style="flex-shrink:0;margin-top:2px" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                        <span>Palaspai, Daspur, Paschim Medinipur, 721212</span>
+                    </a>
+                </div>
+                <div>
+                    <h4>Join Our Newsletter</h4><span style="opacity:.8">Be the first to know about new arrivals and
+                        exclusive offers.</span>
+                    <div class="news"><input id="email" type="email" placeholder="Your email address"
+                            aria-label="Email address"><button id="sub" aria-label="Subscribe">→</button></div>
+                </div>
+            </div>
+            <div class="copy"><span class="copy-text">© 2026 Mahaprabhu Bastralaya. All rights reserved.</span> <span style="font-size:11px;opacity:.75;margin-left:10px">Created by Debraj Das</span></div>
+        </div>
+    </footer>
+    <div class="modal" id="modal">
+        <div class="mbox" role="dialog" aria-modal="true" aria-label="Product details"><button class="x"
+                aria-label="Close">✕</button>
+            <div id="mbody" style="display:contents"></div>
+        </div>
+    </div>
+    <div class="modal cart-modal" id="cartModal">
+        <div class="mbox" role="dialog" aria-modal="true" aria-label="Shopping cart"><button class="x"
+                aria-label="Close cart">✕</button>
+            <div id="cartBody"></div>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+        /* ===== 1. SET YOUR WHATSAPP NUMBER & STORE INFO HERE =====
+           Include country code without "+" or spaces (e.g., "919876543210" for India). */
+        let WHATSAPP_NUMBER = "917363088767";
+        let STORE_NAME = "Mahaprabhu Bastralaya";
+        let OFFER_CODE = "WELCOME10";
+        let OFFER_DISCOUNT_PERCENT = 10;
+
+        /* ===== GOOGLE SHEET LIVE SYNC =====
+           Paste your Google Sheet link here (either "File -> Share -> Publish to web -> CSV"
+           OR a normal Google Sheets link shared as "Anyone with the link -> Viewer").
+           Leave "" to use the built-in data below. */
+        const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1qHbzTy10vsSBBZjLadtHvhEz-MJEoXS8B_QChLwznfA/edit?usp=sharing";
+        const GOOGLE_SHEET_TABS = {
+            Settings: "",
+            Categories: "",
+            Featured: "",
+            Perks: ""
+        };
+
+        let cats = [
+            ["Silk Sarees", "Elegant and Rich", "#b3262f", "#e7c887", "Sarees"],
+            ["Cotton Sarees", "Comfort and Class", "#4f8fa3", "#f1e4cf", "Sarees"],
+            ["Georgette Sarees", "Light and Graceful", "#a43a86", "#e9b8d6", "Sarees"],
+            ["Kanjivaram Sarees", "Royal Tradition", "#8a2b2b", "#d9a441", "Sarees"],
+            ["Party Wear Sarees", "For Special Moments", "#1c1c3a", "#c9a15a", "Sarees"],
+            ["Handloom Sarees", "Pure and Authentic", "#2f7d4f", "#e7c887", "Sarees"]
+        ];
+
+        /* ===== 2. ADD YOUR CLOTH IMAGES, DESCRIPTIONS & PRICES HERE =====
+           Copy one { ... } block, paste it below the last one (keep the comma), then update:
+           - name: Cloth title
+           - category: Group name for filter chips (e.g. "Sarees", "Shirts", "Salwar", "Kids Wear")
+           - price: Number in INR (e.g. 2499)
+           - sizes: Array of sizes (e.g. ["S", "M", "L", "XL"] or ["Free size"])
+           - details: Cloth description shown on card, modal, and WhatsApp order message
+           - image: Put your photo in an "images" folder and write "images/yourphoto.jpg" (or paste an image URL). Leave "" to show the woven colour pattern. */
+        let PRODUCTS = [
+            {
+                name: "Men's Striped Knit Sweater",
+                category: "Winter Wear",
+                price: 799,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                details: "Textured crewneck knit sweater with charcoal melange top, cream & olive horizontal stripes, and ribbed cuffs.",
+                overview: {
+                    summary: "A versatile everyday winter pullover featuring a textured charcoal-and-white melange upper knit contrasted with bold cream and muted olive-green horizontal stripes.",
+                    highlights: [
+                        "Neckline & Fit: Classic ribbed crewneck with a comfortable regular fit",
+                        "Design: Multi-tone horizontal block stripes across chest, back, and sleeves",
+                        "Finish: Snug ribbed cuffs and hem for shape retention and warmth",
+                        "Styling Tip: Pairs cleanly with black jeans and white sneakers for casual outings"
+                    ]
+                },
+                image: "images/mens-striped-sweater.jpg",
+                c1: "#3d4245",
+                c2: "#cfd1c4"
+            },
+            {
+                name: "Wine Floral Lace-Yoke Peplum Kurti",
+                category: "Women's Dress",
+                price: 229,
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                details: "Wine-maroon floral printed cotton peplum kurti with delicate white lace V-neck yoke and 3/4 sleeves.",
+                overview: {
+                    summary: "A breathable everyday ethnic-fusion peplum kurti in rich wine-maroon with cream-and-pink floral motifs, accented by an intricate white floral lace V-neck yoke.",
+                    highlights: [
+                        "Neckline & Yoke: Scalloped white sheer floral lace V-neck panel",
+                        "Fit & Silhouette: Gathered empire-waist peplum flare with comfortable 3/4 sleeves",
+                        "Print & Look: Deep wine base with all-over cream and blush floral motifs",
+                        "Styling Tip: Pairs effortlessly with off-white straight pants or jeans and ethnic juttis"
+                    ]
+                },
+                image: "images/floral-lace-kurti.jpg",
+                c1: "#6f2247",
+                c2: "#f3e6d8"
+            },
+            { name: "Royal Purple Banarasi Silk Saree", category: "Sarees", price: 8500, sizes: ["Free size"], details: "Pure silk with gold zari border. Blouse piece included.", image: "", c1: "#4a1c57", c2: "#c9a15a" },
+            { name: "Meenakari Silk Saree", category: "Sarees", price: 6999, sizes: ["Free size"], details: "Rich green silk with meenakari work. Dry clean only.", image: "", c1: "#1f5d3a", c2: "#d9a441" },
+            { name: "Men's Cotton Check Shirt", category: "Shirts", price: 1299, sizes: ["S", "M", "L", "XL", "XXL"], details: "Soft 100% cotton, full sleeve, regular fit. Machine washable.", image: "", c1: "#2f5d8a", c2: "#dfe8f2" },
+            { name: "Floral Anarkali Dress", category: "Women's Dress", price: 2499, sizes: ["S", "M", "L", "XL"], details: "Flowing rayon anarkali with printed flowers, ankle length.", image: "", c1: "#c2476b", c2: "#f6d3dc" },
+            { name: "Embroidered Salwar Suit", category: "Salwar", price: 3299, sizes: ["M", "L", "XL", "XXL"], details: "Three-piece set: kurta, salwar and dupatta. Cotton blend.", image: "", c1: "#2c7a7b", c2: "#f3e2b3" },
+            { name: "Kids Cotton Frock", category: "Kids Wear", price: 899, sizes: ["2-3 yrs", "4-5 yrs", "6-7 yrs", "8-9 yrs"], details: "Soft cotton party frock with lace trim. Gentle on skin.", image: "", c1: "#e98a6d", c2: "#fde7c8" }
+        ];
+
+        const art = (a, b) => `background:repeating-linear-gradient(115deg,transparent 0 12px,${b}55 12px 14px),linear-gradient(160deg,${a},${a}cc 60%,${b}88)`;
+        const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+        const fmt = n => 'Rs. ' + Number(n).toLocaleString('en-IN');
+
+        function normalizeImageUrl(raw) {
+            const u = String(raw ?? "").trim();
+            if (!u) return "";
+            const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([a-zA-Z0-9_-]+)/);
+            if (m) return `https://lh3.googleusercontent.com/d/${m[1]}`;
+            if (!/^https?:\/\//i.test(u) && !u.includes('/') && !u.startsWith('data:')) {
+                return `images/${u}`;
+            }
+            return u;
+        }
+
+        function normalizeSheetCsvUrl(raw, sheetName = "") {
+            const u = String(raw ?? "").trim();
+            if (!u) return "";
+            if (/[?&](output=csv|format=csv|tqx=out:csv)/i.test(u)) {
+                return sheetName ? "" : u;
+            }
+            if (/\/d\/e\//.test(u)) {
+                if (sheetName) return "";
+                return u.includes("?") ? `${u}&output=csv` : `${u}?output=csv`;
+            }
+            const idMatch = u.match(/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+            if (!idMatch) return sheetName ? "" : u;
+            if (sheetName) {
+                return `https://docs.google.com/spreadsheets/d/${idMatch[1]}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+            }
+            const gidMatch = u.match(/[?&#]gid=(\d+)/);
+            return `https://docs.google.com/spreadsheets/d/${idMatch[1]}/gviz/tq?tqx=out:csv${gidMatch ? `&gid=${gidMatch[1]}` : ""}`;
+        }
+
+        function parseCsv(text) {
+            const clean = String(text ?? "").replace(/^\uFEFF/, "");
+            const rows = [];
+            let row = [], cell = "", inQuotes = false;
+            for (let i = 0; i < clean.length; i++) {
+                const ch = clean[i];
+                if (inQuotes) {
+                    if (ch === '"' && clean[i + 1] === '"') {
+                        cell += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = false;
+                    } else {
+                        cell += ch;
+                    }
+                } else if (ch === '"') {
+                    inQuotes = true;
+                } else if (ch === ',') {
+                    row.push(cell);
+                    cell = "";
+                } else if (ch === '\r' || ch === '\n') {
+                    if (ch === '\r' && clean[i + 1] === '\n') i++;
+                    row.push(cell);
+                    if (row.some(v => v.trim() !== "")) rows.push(row);
+                    row = [];
+                    cell = "";
+                } else {
+                    cell += ch;
+                }
+            }
+            if (cell !== "" || row.length) {
+                row.push(cell);
+                if (row.some(v => v.trim() !== "")) rows.push(row);
+            }
+            return rows;
+        }
+
+        function rowToProduct(obj) {
+            const get = (...keys) => {
+                for (const k of keys) {
+                    if (obj[k] !== undefined && String(obj[k]).trim() !== "") return String(obj[k]).trim();
+                }
+                return "";
+            };
+            const activeVal = get("active", "status", "visible").toLowerCase();
+            if (["no", "false", "0", "hide", "hidden", "inactive"].includes(activeVal)) return null;
+
+            const name = get("name", "title", "product", "product_name");
+            if (!name) return null;
+
+            const priceNum = Number(get("price", "mrp", "rate").replace(/[^0-9.]/g, "")) || 0;
+            const sizesRaw = get("sizes", "size");
+            const sizes = sizesRaw ? sizesRaw.split(/\s*[,|]\s*/).filter(Boolean) : ["Free size"];
+            const summary = get("overview_summary", "ai_overview", "summary");
+            const highlightsRaw = get("overview_highlights", "highlights");
+            const highlights = highlightsRaw ? highlightsRaw.split(/\s*(?:\||\n|;)\s*/).map(s => s.trim()).filter(Boolean) : [];
+
+            const prod = {
+                name,
+                category: get("category", "cat") || "Sarees",
+                price: priceNum,
+                sizes,
+                details: get("details", "description", "descrption", "desc") || "Handpicked collection from Mahaprabhu Bastralaya.",
+                image: normalizeImageUrl(get("image", "img", "photo", "image_url")),
+                c1: get("c1", "color1") || "#4a1c57",
+                c2: get("c2", "color2") || "#c9a15a"
+            };
+            if (summary || highlights.length) {
+                prod.overview = { summary, highlights };
+            }
+            return prod;
+        }
+
+        async function fetchSheetRows(sheetName = "") {
+            const tabUrl = sheetName && GOOGLE_SHEET_TABS[sheetName] ? GOOGLE_SHEET_TABS[sheetName] : "";
+            const csvUrl = tabUrl ? normalizeSheetCsvUrl(tabUrl) : normalizeSheetCsvUrl(GOOGLE_SHEET_URL, sheetName);
+            if (!csvUrl) return null;
+            const res = await fetch(csvUrl, { cache: "no-store" });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const rows = parseCsv(await res.text());
+            if (rows.length < 2) return null;
+            const headers = rows[0].map(h => h.trim().toLowerCase().replace(/\s+/g, "_"));
+            const objects = rows.slice(1).map(cols => {
+                const obj = {};
+                headers.forEach((h, idx) => { obj[h] = cols[idx] ?? ""; });
+                return obj;
+            });
+            return { headers, objects };
+        }
+
+        function applySettingsFromSheet(data) {
+            if (!data || !data.headers.includes("key") || !data.headers.includes("value")) return;
+            const cfg = {};
+            data.objects.forEach(r => {
+                const k = String(r.key || "").trim().toLowerCase().replace(/\s+/g, "_");
+                const v = String(r.value ?? "").trim();
+                if (k && v !== "") cfg[k] = v;
+            });
+
+            if (cfg.whatsapp_number) WHATSAPP_NUMBER = cfg.whatsapp_number;
+            if (cfg.store_name) {
+                STORE_NAME = cfg.store_name;
+                document.title = `${STORE_NAME} — Tradition in Every Drape`;
+                document.querySelectorAll('.logo b').forEach(el => { el.textContent = STORE_NAME; });
+            }
+            if (cfg.store_tagline) {
+                document.querySelectorAll('.logo small').forEach(el => { el.textContent = cfg.store_tagline; });
+            }
+            if (cfg.logo_image) {
+                const logoUrl = normalizeImageUrl(cfg.logo_image);
+                document.querySelectorAll('.logo-img').forEach(el => { el.src = logoUrl; });
+            }
+
+            const setText = (sel, val) => {
+                if (!val) return;
+                const el = document.querySelector(sel);
+                if (el) el.textContent = val;
+            };
+            setText('#top .tag', cfg.hero_tag);
+            setText('#top h1', cfg.hero_title);
+            setText('#top p', cfg.hero_subtitle);
+            setText('#top .btn', cfg.hero_button);
+
+            setText('#cats .tag', cfg.cats_tag);
+            setText('#cats h2', cfg.cats_title);
+            setText('#cats p', cfg.cats_subtitle);
+
+            setText('#best .tag', cfg.best_tag);
+            setText('#best h2', cfg.best_title);
+            setText('#best p', cfg.best_subtitle);
+
+            setText('#offer .tag', cfg.offer_tag);
+            setText('#offer h2', cfg.offer_title);
+            if (cfg.offer_code) {
+                OFFER_CODE = cfg.offer_code;
+                setText('#code', `Use Code: ${OFFER_CODE}`);
+            }
+            if (cfg.offer_discount_percent && !Number.isNaN(Number(cfg.offer_discount_percent))) {
+                OFFER_DISCOUNT_PERCENT = Number(cfg.offer_discount_percent);
+            }
+            setText('#contact .fg p', cfg.footer_about);
+            setText('#contact .copy-text', cfg.footer_copyright);
+        }
+
+        function applyCategoriesFromSheet(data) {
+            if (!data || !data.headers.includes("title") || !data.headers.includes("filter")) return;
+            const loaded = data.objects.filter(r => {
+                const active = String(r.active ?? "yes").trim().toLowerCase();
+                return r.title && !["no", "false", "0", "hide", "hidden", "inactive"].includes(active);
+            }).map(r => [
+                String(r.title).trim(),
+                String(r.subtitle || "").trim(),
+                String(r.c1 || "#b3262f").trim(),
+                String(r.c2 || "#e7c887").trim(),
+                String(r.filter || r.title).trim()
+            ]);
+            if (loaded.length) {
+                cats = loaded;
+                renderCatRail();
+            }
+        }
+
+        function applyFeaturedFromSheet(data) {
+            if (!data || !data.headers.includes("title") || !data.headers.includes("button_text")) return;
+            const loaded = data.objects.filter(r => {
+                const active = String(r.active ?? "yes").trim().toLowerCase();
+                return r.title && !["no", "false", "0", "hide", "hidden", "inactive"].includes(active);
+            });
+            const container = document.querySelector('#feat .feat');
+            if (!container || !loaded.length) return;
+            container.innerHTML = loaded.map((r, idx) => {
+                const cls = idx % 2 === 0 ? 'f1' : 'f2';
+                const btnStyle = idx % 2 === 0 ? ' style="background:#6b2d7b;border-color:#6b2d7b"' : '';
+                const filterAttr = r.filter ? ` data-cat-jump="${esc(String(r.filter).trim())}"` : '';
+                return `
+                    <div class="card ${cls}">
+                        <div class="tag">${esc(r.tag || '')}</div>
+                        <h2>${esc(r.title)}</h2>
+                        <p>${esc(r.subtitle || '')}</p><a class="btn ghost" href="#best"${filterAttr}${btnStyle}>${esc(r.button_text || 'Shop Now →')}</a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function applyPerksFromSheet(data) {
+            if (!data || !data.headers.includes("title") || !data.headers.includes("subtitle") || data.headers.includes("filter")) return;
+            const loaded = data.objects.filter(r => {
+                const active = String(r.active ?? "yes").trim().toLowerCase();
+                return r.title && !["no", "false", "0", "hide", "hidden", "inactive"].includes(active);
+            });
+            const perkEls = document.querySelectorAll('.perks .perk');
+            loaded.forEach((r, idx) => {
+                if (!perkEls[idx]) return;
+                const b = perkEls[idx].querySelector('b');
+                const span = perkEls[idx].querySelector('span');
+                if (b) b.textContent = String(r.title).trim();
+                if (span) span.textContent = String(r.subtitle || '').trim();
+            });
+        }
+
+        async function loadAllFromGoogleSheet() {
+            if (!normalizeSheetCsvUrl(GOOGLE_SHEET_URL)) return;
+            try {
+                const prodData = await fetchSheetRows();
+                if (prodData) {
+                    const loaded = prodData.objects.map(rowToProduct).filter(Boolean);
+                    if (loaded.length) {
+                        PRODUCTS = loaded;
+                        if (cat !== 'All' && !PRODUCTS.some(p => p.category === cat)) cat = 'All';
+                        render();
+                    }
+                }
+            } catch (err) {
+                console.warn("Google Sheet products load failed, using built-in products:", err);
+            }
+
+            const extraTabs = [
+                ["Settings", applySettingsFromSheet],
+                ["Categories", applyCategoriesFromSheet],
+                ["Featured", applyFeaturedFromSheet],
+                ["Perks", applyPerksFromSheet]
+            ];
+            await Promise.all(extraTabs.map(async ([tabName, handler]) => {
+                try {
+                    const data = await fetchSheetRows(tabName);
+                    handler(data);
+                } catch (err) {
+                    console.warn(`Google Sheet ${tabName} tab load skipped:`, err);
+                }
+            }));
+        }
+        const waIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.6-8.4zm-8.5 18.4c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.9 9.9 0 0 1-1.5-5.3c0-5.5 4.5-9.9 10-9.9 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.5 9.9-10 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.2-.7.1s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>`;
+
+        function mediaHtml(p) {
+            if (p.image) {
+                return `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.remove()">`;
+            }
+            return '';
+        }
+
+        function renderCatRail() {
+            const el = document.getElementById('catrail');
+            if (!el) return;
+            el.innerHTML = cats.map(c =>
+                `<a href="#best" class="cat" data-cat-jump="${esc(c[4])}"><div class="ph" style="${art(c[2], c[3])}"></div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></a>`
+            ).join('');
+        }
+        renderCatRail();
+
+        let cat = 'All', query = '', curIdx = null, size = null, promoApplied = false;
+        const cart = [];
+        const wishlist = new Set();
+
+        const chips = document.getElementById('chips'),
+            grid = document.getElementById('prods'),
+            modal = document.getElementById('modal'),
+            mb = document.getElementById('mbody'),
+            cartModal = document.getElementById('cartModal'),
+            cartBody = document.getElementById('cartBody'),
+            cnt = document.getElementById('cnt'),
+            toast = document.getElementById('toast'),
+            searchWrap = document.getElementById('searchWrap'),
+            searchInput = document.getElementById('searchInput');
+
+        let tt;
+        const say = m => {
+            toast.textContent = m;
+            toast.classList.add('show');
+            clearTimeout(tt);
+            tt = setTimeout(() => toast.classList.remove('show'), 2600);
+        };
+
+        function openWhatsApp(message) {
+            const cleanNum = WHATSAPP_NUMBER.replace(/\D/g, '');
+            if (!cleanNum) {
+                say('Please set your WhatsApp number in index.html');
+                return;
+            }
+            const url = `https://wa.me/${cleanNum}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener');
+        }
+
+        function buildSingleOrderMessage(p, chosenSize) {
+            const lines = [
+                `Hello ${STORE_NAME}! I would like to order this cloth:`,
+                ``,
+                `*Item:* ${p.name}`,
+                `*Category:* ${p.category}`,
+                `*Size:* ${chosenSize}`,
+                `*Price:* ${fmt(p.price)}`,
+                `*Description:* ${p.details}`
+            ];
+            if (p.image && /^https?:\/\//i.test(p.image)) {
+                lines.push(`*Image:* ${p.image}`);
+            }
+            lines.push(``, `Please share availability and payment/delivery details.`);
+            return lines.join('\n');
+        }
+
+        function buildCartOrderMessage(custName, custPhone, custAddress) {
+            const subtotal = cart.reduce((sum, item) => sum + PRODUCTS[item.idx].price * item.qty, 0);
+            const discount = promoApplied ? Math.round(subtotal * (OFFER_DISCOUNT_PERCENT / 100)) : 0;
+            const total = subtotal - discount;
+
+            const lines = [
+                `Hello ${STORE_NAME}! I would like to place an order:`,
+                ``
+            ];
+            cart.forEach((item, i) => {
+                const p = PRODUCTS[item.idx];
+                lines.push(`${i + 1}. *${p.name}*`);
+                lines.push(`   Size: ${item.size} | Qty: ${item.qty} | Price: ${fmt(p.price * item.qty)}`);
+                lines.push(`   _${p.details}_`);
+            });
+            lines.push(``);
+            lines.push(`*Subtotal:* ${fmt(subtotal)}`);
+            if (promoApplied) {
+                lines.push(`*Promo (${OFFER_CODE} - ${OFFER_DISCOUNT_PERCENT}%):* -${fmt(discount)}`);
+            }
+            lines.push(`*Total Payable:* ${fmt(total)}`);
+
+            if (custName || custPhone || custAddress) {
+                lines.push(``, `*Customer Details:*`);
+                if (custName) lines.push(`Name: ${custName}`);
+                if (custPhone) lines.push(`Phone: ${custPhone}`);
+                if (custAddress) lines.push(`Delivery Address / Note: ${custAddress}`);
+            }
+            return lines.join('\n');
+        }
+
+        function updateCartCount() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            cnt.textContent = totalQty;
+        }
+
+        function addToCart(idx, chosenSize) {
+            const existing = cart.find(item => item.idx === idx && item.size === chosenSize);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ idx, size: chosenSize, qty: 1 });
+            }
+            updateCartCount();
+        }
+
+        function render() {
+            const categories = ['All', ...new Set(PRODUCTS.map(p => p.category))];
+            chips.innerHTML = categories.map(c =>
+                `<button class="chip${c === cat ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+            ).join('');
+
+            const q = query.trim().toLowerCase();
+            const list = PRODUCTS.map((p, i) => [p, i]).filter(([p]) => {
+                const matchCat = cat === 'All' || p.category === cat;
+                const matchQuery = !q || p.name.toLowerCase().includes(q) || p.details.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                return matchCat && matchQuery;
+            });
+
+            if (!list.length) {
+                grid.innerHTML = `<div style="grid-column:1/-1;padding:24px;color:var(--muted)">No matching clothes found.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(([p, i]) => `
+                <article class="prod">
+                    <div class="ph" style="${art(p.c1, p.c2)}">
+                        ${mediaHtml(p)}
+                        <button class="heart" data-wish="${i}" aria-pressed="${wishlist.has(i)}" aria-label="Save to wishlist">♥</button>
+                    </div>
+                    <h3>${esc(p.name)}</h3>
+                    <div class="price">${fmt(p.price)}</div>
+                    <p class="desc">${esc(p.details)}</p>
+                    <div class="stars" style="color:var(--muted)">${esc(p.category)}</div>
+                    <div class="prod-actions">
+                        <button class="add" data-i="${i}">View Details</button>
+                        <button class="wa-btn" data-wa="${i}">${waIcon} WhatsApp</button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function drawM() {
+            const cur = PRODUCTS[curIdx];
+            const aiHtml = cur.overview ? `
+                <div class="ai-overview">
+                    <span class="ai-badge">✦ AI Product Overview</span>
+                    <div>${esc(cur.overview.summary)}</div>
+                    ${cur.overview.highlights?.length ? `<ul>${cur.overview.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+                </div>
+            ` : '';
+            mb.innerHTML = `
+                <div class="mph" style="${art(cur.c1, cur.c2)}">${mediaHtml(cur)}</div>
+                <div class="mtx">
+                    <div class="tag" style="color:var(--plum);margin-bottom:4px">${esc(cur.category)}</div>
+                    <h3>${esc(cur.name)}</h3>
+                    <div class="price" style="margin:6px 0 10px;font-size:16px">${fmt(cur.price)}</div>
+                    <p>${esc(cur.details)}</p>
+                    ${aiHtml}
+                    <b style="font-size:12px">Select Size</b>
+                    <div class="sz">${cur.sizes.map(s => `<button class="sizeb${s === size ? ' on' : ''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+                    <div class="modal-actions">
+                        <button class="add2" id="addc">Add to Cart</button>
+                        <button class="wa-btn" id="waModal">${waIcon} Order on WhatsApp</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function drawCart() {
+            if (!cart.length) {
+                cartBody.innerHTML = `
+                    <h3 style="font-size:26px;margin-bottom:6px">Your Cart</h3>
+                    <p style="color:var(--muted);margin:10px 0 18px">Your cart is empty. Add clothes to order via WhatsApp.</p>
+                    <button class="add2" id="closeCartEmpty">Browse Collection</button>
+                `;
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + PRODUCTS[item.idx].price * item.qty, 0);
+            const discount = promoApplied ? Math.round(subtotal * (OFFER_DISCOUNT_PERCENT / 100)) : 0;
+            const total = subtotal - discount;
+
+            cartBody.innerHTML = `
+                <h3 style="font-size:26px;margin-bottom:4px">Your Cart</h3>
+                <p style="color:var(--muted);margin:0;font-size:12px">Review items and send your order directly on WhatsApp.</p>
+                <div class="cart-list">
+                    ${cart.map((item, cIdx) => {
+                        const p = PRODUCTS[item.idx];
+                        return `
+                            <div class="cart-item">
+                                <div class="cart-thumb" style="${art(p.c1, p.c2)}">${mediaHtml(p)}</div>
+                                <div>
+                                    <b style="font-size:13px;display:block">${esc(p.name)}</b>
+                                    <span style="font-size:11px;color:var(--muted)">Size: ${esc(item.size)} · ${fmt(p.price)}</span>
+                                    <div class="cart-qty">
+                                        <button type="button" data-q="-1" data-c="${cIdx}" aria-label="Decrease quantity">−</button>
+                                        <span style="font-size:12px;min-width:16px;text-align:center">${item.qty}</span>
+                                        <button type="button" data-q="1" data-c="${cIdx}" aria-label="Increase quantity">+</button>
+                                    </div>
+                                </div>
+                                <div style="text-align:right">
+                                    <b style="font-size:13px;display:block">${fmt(p.price * item.qty)}</b>
+                                    <button type="button" class="cart-rm" data-rm="${cIdx}">Remove</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+                <div class="cart-form">
+                    <input id="custName" type="text" placeholder="Your Name (optional)" aria-label="Your Name">
+                    <input id="custPhone" type="tel" placeholder="Phone Number (optional)" aria-label="Phone Number">
+                    <input id="custAddr" type="text" placeholder="Delivery Address or Note (optional)" aria-label="Delivery Address">
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-row"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+                    ${promoApplied ? `<div class="cart-row" style="color:#2f7d4f"><span>Offer (${esc(OFFER_CODE)})</span><span>−${fmt(discount)}</span></div>` : ''}
+                    <div class="cart-row total"><span>Total</span><span>${fmt(total)}</span></div>
+                </div>
+                <button class="wa-btn" id="waCart" style="width:100%;border-radius:999px;padding:12px;font-size:14px">${waIcon} Order Cart on WhatsApp</button>
+            `;
+        }
+
+        document.addEventListener('click', e => {
+            const t = e.target.closest('button, a');
+            if (!t) {
+                if (e.target === modal) modal.classList.remove('show');
+                if (e.target === cartModal) cartModal.classList.remove('show');
+                return;
+            }
+
+            if (t.dataset.cat) {
+                cat = t.dataset.cat;
+                render();
+            } else if (t.dataset.catJump) {
+                cat = t.dataset.catJump;
+                render();
+            } else if (t.dataset.wish !== undefined) {
+                const idx = Number(t.dataset.wish);
+                if (wishlist.has(idx)) {
+                    wishlist.delete(idx);
+                    say('Removed from wishlist');
+                } else {
+                    wishlist.add(idx);
+                    say('Saved to wishlist');
+                }
+                render();
+            } else if (t.classList.contains('add') && t.dataset.i !== undefined) {
+                curIdx = Number(t.dataset.i);
+                const cur = PRODUCTS[curIdx];
+                size = cur.sizes.length === 1 ? cur.sizes[0] : null;
+                drawM();
+                modal.classList.add('show');
+            } else if (t.dataset.wa !== undefined) {
+                const idx = Number(t.dataset.wa);
+                const p = PRODUCTS[idx];
+                if (p.sizes.length === 1) {
+                    openWhatsApp(buildSingleOrderMessage(p, p.sizes[0]));
+                } else {
+                    curIdx = idx;
+                    size = null;
+                    drawM();
+                    modal.classList.add('show');
+                    say('Please select a size to order on WhatsApp');
+                }
+            } else if (t.dataset.s) {
+                size = t.dataset.s;
+                drawM();
+            } else if (t.id === 'addc') {
+                if (!size) { say('Choose a size first'); return; }
+                const cur = PRODUCTS[curIdx];
+                addToCart(curIdx, size);
+                say(`${cur.name} (${size}) added to cart`);
+                modal.classList.remove('show');
+            } else if (t.id === 'waModal') {
+                if (!size) { say('Choose a size first'); return; }
+                openWhatsApp(buildSingleOrderMessage(PRODUCTS[curIdx], size));
+            } else if (t.id === 'cartBtn') {
+                drawCart();
+                cartModal.classList.add('show');
+            } else if (t.id === 'closeCartEmpty') {
+                cartModal.classList.remove('show');
+                document.getElementById('best').scrollIntoView();
+            } else if (t.dataset.q !== undefined) {
+                const cIdx = Number(t.dataset.c);
+                cart[cIdx].qty += Number(t.dataset.q);
+                if (cart[cIdx].qty <= 0) cart.splice(cIdx, 1);
+                updateCartCount();
+                drawCart();
+            } else if (t.dataset.rm !== undefined) {
+                cart.splice(Number(t.dataset.rm), 1);
+                updateCartCount();
+                drawCart();
+            } else if (t.id === 'waCart') {
+                const name = (document.getElementById('custName')?.value || '').trim();
+                const phone = (document.getElementById('custPhone')?.value || '').trim();
+                const addr = (document.getElementById('custAddr')?.value || '').trim();
+                openWhatsApp(buildCartOrderMessage(name, phone, addr));
+            } else if (t.id === 'searchBtn') {
+                searchWrap.classList.toggle('show');
+                document.getElementById('best').scrollIntoView();
+                if (searchWrap.classList.contains('show')) searchInput.focus();
+            } else if (t.id === 'clearSearch') {
+                query = '';
+                searchInput.value = '';
+                render();
+            } else if (t.id === 'prev') {
+                grid.scrollBy({ left: -320, behavior: 'smooth' });
+            } else if (t.id === 'next') {
+                grid.scrollBy({ left: 320, behavior: 'smooth' });
+            } else if (t.id === 'code') {
+                promoApplied = true;
+                if (navigator.clipboard) navigator.clipboard.writeText(OFFER_CODE).catch(() => {});
+                say(`Code ${OFFER_CODE} applied (${OFFER_DISCOUNT_PERCENT}% off in cart)`);
+            } else if (t.id === 'sub') {
+                const emailEl = document.getElementById('email');
+                if (!emailEl.value.trim() || !emailEl.value.includes('@')) {
+                    say('Enter a valid email address');
+                } else {
+                    emailEl.value = '';
+                    say('Subscribed! Thank you for joining.');
+                }
+            } else if (t.classList.contains('x')) {
+                modal.classList.remove('show');
+                cartModal.classList.remove('show');
+            }
+        });
+
+        searchInput.addEventListener('input', e => {
+            query = e.target.value;
+            render();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                modal.classList.remove('show');
+                cartModal.classList.remove('show');
+            }
+        });
+
+        render();
+        loadAllFromGoogleSheet();
+    </script>
+</body>
+
+</html>
