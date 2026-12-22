@@ -1601,7 +1601,7 @@
         }
         renderCatRail();
 
-        let cat = 'All', query = '', curIdx = null, size = null, promoApplied = false;
+        let cat = 'All', query = '', curIdx = null, size = null, qty = 1, promoApplied = false;
         const cart = [];
         const wishlist = new Set();
 
@@ -1634,14 +1634,16 @@
             window.open(url, '_blank', 'noopener');
         }
 
-        function buildSingleOrderMessage(p, chosenSize) {
+        function buildSingleOrderMessage(p, chosenSize, count) {
             const lines = [
                 `Hello ${STORE_NAME}! I would like to order this cloth:`,
                 ``,
                 `*Item:* ${p.name}`,
                 `*Category:* ${p.category}`,
                 `*Size:* ${chosenSize}`,
+                `*Quantity:* ${count}`,
                 `*Price:* ${fmt(p.price)}`,
+                `*Total:* ${fmt(p.price * count)}`,
                 `*Description:* ${p.details}`
             ];
             if (p.image && /^https?:\/\//i.test(p.image)) {
@@ -1658,6 +1660,9 @@
 
             const lines = [
                 `Hello ${STORE_NAME}! I would like to place an order:`,
+                ``,
+                `*No. of products:* ${new Set(cart.map(item => item.idx)).size}`,
+                `*Total quantity:* ${cart.reduce((n, item) => n + item.qty, 0)}`,
                 ``
             ];
             cart.forEach((item, i) => {
@@ -1687,12 +1692,12 @@
             cnt.textContent = totalQty;
         }
 
-        function addToCart(idx, chosenSize) {
+        function addToCart(idx, chosenSize, count) {
             const existing = cart.find(item => item.idx === idx && item.size === chosenSize);
             if (existing) {
-                existing.qty += 1;
+                existing.qty += count;
             } else {
-                cart.push({ idx, size: chosenSize, qty: 1 });
+                cart.push({ idx, size: chosenSize, qty: count });
             }
             updateCartCount();
         }
@@ -1752,6 +1757,12 @@
                     ${aiHtml}
                     <b style="font-size:12px">Select Size</b>
                     <div class="sz">${cur.sizes.map(s => `<button class="sizeb${s === size ? ' on' : ''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+                    <b style="font-size:12px">Quantity</b>
+                    <div class="cart-qty" style="margin:6px 0 14px">
+                        <button type="button" data-mq="-1" aria-label="Decrease quantity">−</button>
+                        <span style="min-width:24px;text-align:center">${qty}</span>
+                        <button type="button" data-mq="1" aria-label="Increase quantity">+</button>
+                    </div>
                     <div class="modal-actions">
                         <button class="add2" id="addc">Add to Cart</button>
                         <button class="wa-btn" id="waModal">${waIcon} Order on WhatsApp</button>
@@ -1842,32 +1853,33 @@
                 curIdx = Number(t.dataset.i);
                 const cur = PRODUCTS[curIdx];
                 size = cur.sizes.length === 1 ? cur.sizes[0] : null;
+                qty = 1;
                 drawM();
                 modal.classList.add('show');
             } else if (t.dataset.wa !== undefined) {
                 const idx = Number(t.dataset.wa);
                 const p = PRODUCTS[idx];
-                if (p.sizes.length === 1) {
-                    openWhatsApp(buildSingleOrderMessage(p, p.sizes[0]));
-                } else {
-                    curIdx = idx;
-                    size = null;
-                    drawM();
-                    modal.classList.add('show');
-                    say('Please select a size to order on WhatsApp');
-                }
+                curIdx = idx;
+                size = p.sizes.length === 1 ? p.sizes[0] : null;
+                qty = 1;
+                drawM();
+                modal.classList.add('show');
+                say('Choose size and quantity, then tap Order on WhatsApp');
+            } else if (t.dataset.mq) {
+                qty = Math.max(1, qty + Number(t.dataset.mq));
+                drawM();
             } else if (t.dataset.s) {
                 size = t.dataset.s;
                 drawM();
             } else if (t.id === 'addc') {
                 if (!size) { say('Choose a size first'); return; }
                 const cur = PRODUCTS[curIdx];
-                addToCart(curIdx, size);
+                addToCart(curIdx, size, qty);
                 say(`${cur.name} (${size}) added to cart`);
                 modal.classList.remove('show');
             } else if (t.id === 'waModal') {
                 if (!size) { say('Choose a size first'); return; }
-                openWhatsApp(buildSingleOrderMessage(PRODUCTS[curIdx], size));
+                openWhatsApp(buildSingleOrderMessage(PRODUCTS[curIdx], size, qty));
             } else if (t.id === 'cartBtn') {
                 drawCart();
                 cartModal.classList.add('show');
