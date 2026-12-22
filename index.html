@@ -1071,6 +1071,7 @@
                         <circle cx="11" cy="11" r="7" />
                         <path d="m20 20-4-4" />
                     </svg></button>
+                <button aria-label="Wishlist" id="wishBtn"><span style="font-size:22px;line-height:1">♡</span><span class="badge" id="wcnt">0</span></button>
                 <button aria-label="Cart" id="cartBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2">
                         <path d="M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0" />
@@ -1604,6 +1605,27 @@
         let cat = 'All', query = '', curIdx = null, size = null, qty = 1, promoApplied = false;
         const cart = [];
         const wishlist = new Set();
+        try { (JSON.parse(localStorage.getItem('mbWish')) || []).forEach(n => wishlist.add(n)); } catch (e) {}
+
+        function saveWish() {
+            document.getElementById('wcnt').textContent = wishlist.size;
+            try { localStorage.setItem('mbWish', JSON.stringify([...wishlist])); } catch (e) {}
+        }
+
+        function drawWish() {
+            const items = PRODUCTS.map((p, i) => [p, i]).filter(([p]) => wishlist.has(p.name));
+            cartBody.innerHTML = `<h3 style="font-size:26px;margin-bottom:12px">Your Wishlist</h3>` + (items.length
+                ? items.map(([p, i]) => `
+                    <div class="cart-item">
+                        <div class="cart-thumb" style="${art(p.c1, p.c2)}">${mediaHtml(p)}</div>
+                        <div style="flex:1"><b>${esc(p.name)}</b><div>${fmt(p.price)}</div></div>
+                        <div style="text-align:right">
+                            <button type="button" class="add" data-i="${i}">View</button>
+                            <button type="button" class="cart-rm" data-unwish="${i}">Remove</button>
+                        </div>
+                    </div>`).join('')
+                : `<p style="color:var(--muted)">No items yet. Tap ♥ on a dress to save it.</p>`);
+        }
         let cartRestored = false;
 
         function saveCart() {
@@ -1746,7 +1768,7 @@
                 <article class="prod">
                     <div class="ph" style="${art(p.c1, p.c2)}">
                         ${mediaHtml(p)}
-                        <button class="heart" data-wish="${i}" aria-pressed="${wishlist.has(i)}" aria-label="Save to wishlist">♥</button>
+                        <button class="heart" data-wish="${i}" aria-pressed="${wishlist.has(p.name)}" aria-label="Save to wishlist">♥</button>
                     </div>
                     <h3>${esc(p.name)}</h3>
                     <div class="price">${fmt(p.price)}</div>
@@ -1862,14 +1884,23 @@
                 cat = t.dataset.catJump;
                 render();
             } else if (t.dataset.wish !== undefined) {
-                const idx = Number(t.dataset.wish);
-                if (wishlist.has(idx)) {
-                    wishlist.delete(idx);
+                const name = PRODUCTS[Number(t.dataset.wish)].name;
+                if (wishlist.has(name)) {
+                    wishlist.delete(name);
                     say('Removed from wishlist');
                 } else {
-                    wishlist.add(idx);
+                    wishlist.add(name);
                     say('Saved to wishlist');
                 }
+                saveWish();
+                render();
+            } else if (t.id === 'wishBtn') {
+                drawWish();
+                cartModal.classList.add('show');
+            } else if (t.dataset.unwish !== undefined) {
+                wishlist.delete(PRODUCTS[Number(t.dataset.unwish)].name);
+                saveWish();
+                drawWish();
                 render();
             } else if (t.classList.contains('add') && t.dataset.i !== undefined) {
                 curIdx = Number(t.dataset.i);
@@ -1877,6 +1908,7 @@
                 size = cur.sizes.length === 1 ? cur.sizes[0] : null;
                 qty = 1;
                 drawM();
+                cartModal.classList.remove('show');
                 modal.classList.add('show');
             } else if (t.dataset.wa !== undefined) {
                 const idx = Number(t.dataset.wa);
@@ -1969,9 +2001,11 @@
             }
         });
 
+        saveWish();
         render();
         loadAllFromGoogleSheet().finally(restoreCart);
     </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a97ff2df847f44f68162cf6b03636d2c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 
 </html>
