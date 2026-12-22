@@ -1980,8 +1980,14 @@
                 if (!emailEl.value.trim() || !emailEl.value.includes('@')) {
                     say('Enter a valid email address');
                 } else {
-                    emailEl.value = '';
-                    say('Subscribed! Thank you for joining.');
+                    fetch('https://docs.google.com/forms/d/e/1FAIpQLScBGFZCg8TTGApuswiijgbf_Nw5HCUE9lPYBfOuITh0Lo1kIg/formResponse', {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: new URLSearchParams({ 'entry.265424235': emailEl.value.trim() })
+                    }).then(() => {
+                        emailEl.value = '';
+                        say('Thank you for subscribing!');
+                    }).catch(() => say('Could not subscribe. Please try again.'));
                 }
             } else if (t.classList.contains('x')) {
                 modal.classList.remove('show');
